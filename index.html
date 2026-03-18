@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Papelaria de Brotas</title>
+</head>
+<body>
+
+    <h2>Loja Online de materiais escolares</h2>
+
+    Nome do cliente: <input type="text" id="nome"><br><br>
+    Quantidade do produto: <input type="number" id="quantidade"><br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        const PRECO = 20;
+        const LIMITE = 100;
+        const FRETE = 17;
+
+        function calcular() {
+            let nome = document.getElementById("nome").value;
+            let qtd = Number(document.getElementById("quantidade").value);
+
+            if (qtd > LIMITE) {
+                document.getElementById("resultado").innerHTML = "Limite excedido!";
+                return;
+            }
+
+            let valor = qtd * PRECO;
+            let desconto = 0;
+
+            if (qtd >= 20) {
+                desconto = valor * 0.15;
+            }
+
+            let total = valor - desconto + FRETE;
+
+            document.getElementById("resultado").innerHTML =
+                "Cliente: " + nome + "<br>" +
+                "Valor: R$ " + valor + "<br>" +
+                "Desconto: R$ " + desconto + "<br>" +
+                "Frete: R$ " + FRETE + "<br>" +
+                "Total: R$ " + total;
+        }
+    </script>
+
+</body>
+</html>
